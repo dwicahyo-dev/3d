@@ -13,7 +13,7 @@ beforeEach(function () {
 it('generated index.blade.php contains cursor://file/ openCodeEditor script', function () {
     $module = 'Transaction';
 
-    $this->artisan('module:make-view', [
+    $this->artisan('3d:make-view', [
         'name' => 'index',
         'module' => $module,
     ])->assertExitCode(0);

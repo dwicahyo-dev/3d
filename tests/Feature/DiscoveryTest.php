@@ -15,7 +15,7 @@ beforeEach(function () {
 it('ProviderManager can sync and register newly created module providers', function () {
     $module = 'Transaction';
 
-    $this->artisan('module:new', [
+    $this->artisan('3d:new', [
         'name' => $module,
     ])->assertExitCode(0);
 
