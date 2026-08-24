@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Infrastructures;
 
 use Morphling\ThreeD\Commands\BaseGeneratorCommand;
@@ -35,7 +37,7 @@ class FactoryMakeCommand extends BaseGeneratorCommand
      * and its namespace. If the --model option is not provided, it defaults to using
      * the factory name minus the 'Factory' suffix as the model name.
      *
-     * @param string $name The fully qualified class name to generate.
+     * @param  string  $name  The fully qualified class name to generate.
      * @return string The processed class content ready for file writing.
      */
     protected function buildClass($name): string
@@ -45,7 +47,7 @@ class FactoryMakeCommand extends BaseGeneratorCommand
         $modelArg = $this->option('model');
 
         // If user does not provide --model, assume model name = factory name without 'Factory'
-        if (!$modelArg) {
+        if (! $modelArg) {
             $modelArg = str()->replaceLast('Factory', '', $this->argument('name'));
         }
 
@@ -53,8 +55,8 @@ class FactoryMakeCommand extends BaseGeneratorCommand
         $details = $this->getModuleInfo($module);
 
         // Assume model is always located in Infrastructure\Models
-        $modelNamespace = $details['root_namespace'] . '\\Infrastructure\\Models\\' . $modelArg;
-        $className = $modelArg . 'Factory';
+        $modelNamespace = $details['root_namespace'].'\\Infrastructure\\Models\\'.$modelArg;
+        $className = $modelArg.'Factory';
 
         return str_replace(
             ['{{ class }}', '{{ model }}', '{{ modelNamespace }}'],

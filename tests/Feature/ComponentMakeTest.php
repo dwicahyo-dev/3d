@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
+use Morphling\ThreeD\Tests\Support\TestCase;
+
 /**
  * Helps static analysis understand Pest's `$this` binding.
  *
- * @var \Morphling\ThreeD\Tests\Support\TestCase $this
+ * @var TestCase $this
  */
- 
 beforeEach(function () {
     $this->cleanModules();
 });
@@ -70,4 +73,3 @@ it('module component generators create valid files with correct namespaces', fun
         ],
     ],
 ]);
-

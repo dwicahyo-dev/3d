@@ -30,7 +30,7 @@ jobs:
         run: composer install --prefer-dist --no-interaction
 
       - name: Check code style (Pint)
-        run: composer pint
+        run: composer lint
 
   static-analysis:
     runs-on: ubuntu-latest

@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Modules\Shared\Infrastructure\Helpers;
 
+use Exception;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Str;
 
 class CryptoHelper
 {
@@ -11,7 +13,7 @@ class CryptoHelper
      * Encrypt sensitive data using Laravel's Crypt facade.
      *
      * @param  mixed  $data  The data to encrypt. Can be string, array, or serializable object.
-     * @return string  The encrypted string representation of the data.
+     * @return string The encrypted string representation of the data.
      */
     public static function encrypt(mixed $data): string
     {
@@ -22,13 +24,13 @@ class CryptoHelper
      * Decrypt previously encrypted data with exception handling.
      *
      * @param  string  $payload  The encrypted data string.
-     * @return mixed|null  The decrypted data, or null if decryption fails.
+     * @return mixed|null The decrypted data, or null if decryption fails.
      */
     public static function decrypt(string $payload): mixed
     {
         try {
             return Crypt::decrypt($payload);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             // Return null if decryption fails for any reason
             return null;
         }
@@ -38,7 +40,7 @@ class CryptoHelper
      * Generate a unique signature for integrations or webhook verification.
      *
      * @param  int  $length  The desired length of the signature in characters (must be even). Default is 64.
-     * @return string  The generated unique hexadecimal signature.
+     * @return string The generated unique hexadecimal signature.
      */
     public static function generateSignature(int $length = 64): string
     {

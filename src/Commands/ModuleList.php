@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
+use Composer\InstalledVersions;
+use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use Composer\InstalledVersions;
 
 class ModuleList extends Command
 {
@@ -24,15 +27,14 @@ class ModuleList extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return void
      */
     public function handle(): void
     {
         $modulesPath = base_path('modules');
 
-        if (!File::isDirectory($modulesPath)) {
+        if (! File::isDirectory($modulesPath)) {
             $this->warn('No modules directory found at /modules');
+
             return;
         }
 
@@ -40,6 +42,7 @@ class ModuleList extends Command
 
         if (empty($directories)) {
             $this->info("Empty project. Run 'php artisan 3d:new' to get started.");
+
             return;
         }
 
@@ -54,8 +57,8 @@ class ModuleList extends Command
                 continue;
             }
 
-            $hasProvider = File::exists($dir . "/Infrastructure/Providers/{$name}ServiceProvider.php");
-            $hasRoutes = File::exists($dir . "/Delivery/Routes/web.php");
+            $hasProvider = File::exists($dir."/Infrastructure/Providers/{$name}ServiceProvider.php");
+            $hasRoutes = File::exists($dir.'/Delivery/Routes/web.php');
 
             $rows[] = [
                 $name,
@@ -78,24 +81,25 @@ class ModuleList extends Command
      * Generate the relative path for a given absolute path.
      *
      * @param  string  $path  Absolute module directory path
-     * @return string  Relative module path from base path
+     * @return string Relative module path from base path
      */
     protected function getRelativePath(string $path): string
     {
-        return str_replace(base_path() . DIRECTORY_SEPARATOR, '', $path);
+        return str_replace(base_path().DIRECTORY_SEPARATOR, '', $path);
     }
 
     /**
      * Get the current version of the Morphling 3D engine.
      *
-     * @return string  Engine version as a string
+     * @return string Engine version as a string
      */
     protected function getEngineVersion(): string
     {
         try {
             $version = InstalledVersions::getPrettyVersion('morphling-dev/3d');
+
             return $version ?? '1.0.0-dev';
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return '1.0.0-dev';
         }
     }

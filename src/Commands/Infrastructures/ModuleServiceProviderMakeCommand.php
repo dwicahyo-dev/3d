@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Infrastructures;
 
 use Morphling\ThreeD\Commands\BaseGeneratorCommand;
@@ -29,6 +31,6 @@ class ModuleServiceProviderMakeCommand extends BaseGeneratorCommand
 
     protected function getNameInput(): string
     {
-        return $this->argument('module') . 'ServiceProvider';
+        return $this->argument('module').'ServiceProvider';
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Concerns;
 
 use Illuminate\Support\Facades\File;
@@ -13,7 +15,7 @@ trait InteractsWithStubs
      * Checks for a user-defined stub in the project. Falls back to the package stub if none is found.
      *
      * @param  string  $stub  The name of the stub file (without .stub extension)
-     * @return string  The resolved absolute path to the stub file
+     * @return string The resolved absolute path to the stub file
      */
     protected function resolveStubPath(string $stub): string
     {
@@ -24,7 +26,7 @@ trait InteractsWithStubs
             return $customPath;
         }
 
-        return __DIR__ . "/../../../stubs/{$stubName}";
+        return __DIR__."/../../../stubs/{$stubName}";
     }
 
     /**
@@ -33,8 +35,8 @@ trait InteractsWithStubs
      * Given an array of variables, replaces all instances of {{ variable }} and {{variable}} in the stub with actual values.
      *
      * @param  string  $stubPath  The path to the stub file
-     * @param  array   $variables Associative array of variables for replacement
-     * @return string  The stub content with placeholders replaced by their respective values
+     * @param  array  $variables  Associative array of variables for replacement
+     * @return string The stub content with placeholders replaced by their respective values
      */
     protected function buildStubContent(string $stubPath, array $variables): string
     {
@@ -44,8 +46,8 @@ trait InteractsWithStubs
             // Support placeholder formats: {{ variable }} and {{variable }}
             $content = str_replace(
                 [
-                    '{{ ' . $key . ' }}',
-                    '{{' . $key . '}}'
+                    '{{ '.$key.' }}',
+                    '{{'.$key.'}}',
                 ],
                 $value,
                 $content

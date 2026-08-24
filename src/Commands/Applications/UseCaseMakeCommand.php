@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Applications;
 
 use Morphling\ThreeD\Commands\BaseGeneratorCommand;

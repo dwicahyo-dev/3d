@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Deliveries;
 
+use Illuminate\Support\Str;
 use Morphling\ThreeD\Commands\BaseGeneratorCommand;
 
 class RequestMakeCommand extends BaseGeneratorCommand
@@ -31,7 +34,7 @@ class RequestMakeCommand extends BaseGeneratorCommand
      * Build the class with versioned stub replacements.
      *
      * @param  string  $name  The name of the request class.
-     * @return string  The generated class content with version placeholder replaced.
+     * @return string The generated class content with version placeholder replaced.
      */
     protected function buildClass($name): string
     {
@@ -49,14 +52,14 @@ class RequestMakeCommand extends BaseGeneratorCommand
      * Get the default namespace for the class with versioning.
      *
      * @param  string  $rootNamespace  The root namespace (e.g., 'Modules').
-     * @return string  The default namespace including version.
+     * @return string The default namespace including version.
      */
     protected function getDefaultNamespace($rootNamespace): string
     {
         $namespace = parent::getDefaultNamespace($rootNamespace);
-        $version = \Illuminate\Support\Str::studly($this->option('ver'));
+        $version = Str::studly($this->option('ver'));
 
         // e.g., Modules\Blog\Delivery\Requests\V1
-        return $namespace . '\\' . $version;
+        return $namespace.'\\'.$version;
     }
 }

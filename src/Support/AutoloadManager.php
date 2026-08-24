@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Support;
 
 use Illuminate\Support\Facades\File;
@@ -12,13 +14,12 @@ class AutoloadManager
      * Register all components from each module according to configuration.
      *
      * @param  mixed  $provider  The service provider instance (usually a Laravel or custom provider)
-     * @return void
      */
     public static function register($provider): void
     {
         $basePath = config('3d.base_path', base_path('modules'));
 
-        if (!File::isDirectory($basePath)) {
+        if (! File::isDirectory($basePath)) {
             return;
         }
 
@@ -28,13 +29,13 @@ class AutoloadManager
             $moduleName = basename($modulePath);
 
             // 1. Autoload Migrations
-            $migrationPath = $modulePath . '/Infrastructure/Database/Migrations';
+            $migrationPath = $modulePath.'/Infrastructure/Database/Migrations';
             if (File::isDirectory($migrationPath)) {
                 $provider->registerModuleMigrations($migrationPath);
             }
 
             // 2. Autoload Routes (Delivery Layer)
-            $routePath = $modulePath . '/Delivery/Routes';
+            $routePath = $modulePath.'/Delivery/Routes';
             if (File::isDirectory($routePath)) {
                 self::registerRoutes($routePath, $moduleName);
             }
@@ -45,24 +46,23 @@ class AutoloadManager
      * Register API and Web routes for the given module, if the route files exist.
      *
      * @param  string  $path  The absolute path to the routes directory
-     * @param  string  $moduleName The module's name
-     * @return void
+     * @param  string  $moduleName  The module's name
      */
     protected static function registerRoutes(string $path, string $moduleName): void
     {
         $prefix = Str::snake($moduleName);
 
         // Load api.php
-        if (File::exists($path . '/api.php')) {
+        if (File::exists($path.'/api.php')) {
             Route::prefix("api/{$prefix}")
                 ->middleware('api')
-                ->group($path . '/api.php');
+                ->group($path.'/api.php');
         }
 
         // Load web.php
-        if (File::exists($path . '/web.php')) {
+        if (File::exists($path.'/web.php')) {
             Route::middleware('web')
-                ->group($path . '/web.php');
+                ->group($path.'/web.php');
         }
     }
 }

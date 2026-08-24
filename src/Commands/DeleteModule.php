@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Morphling\ThreeD\Support\ProviderManager;
+use Throwable;
 
 class DeleteModule extends Command
 {
@@ -31,17 +34,19 @@ class DeleteModule extends Command
     public function handle(): int
     {
         $module = Str::studly($this->argument('name'));
-        $path = base_path('modules/' . $module);
+        $path = base_path('modules/'.$module);
 
         // Prevent deletion of the protected "Shared" module
         if ($module === 'Shared') {
             $this->error("The 'Shared' module cannot be deleted.");
+
             return static::FAILURE;
         }
 
         // Ensure the target module folder exists
-        if (!File::isDirectory($path)) {
+        if (! File::isDirectory($path)) {
             $this->warn("Module {$module} was not found at {$path}.");
+
             return static::FAILURE;
         }
 
@@ -51,6 +56,7 @@ class DeleteModule extends Command
             false
         )) {
             $this->info("Deletion of module {$module} cancelled.");
+
             return static::SUCCESS;
         }
 
@@ -59,21 +65,24 @@ class DeleteModule extends Command
             false
         )) {
             $this->info("Deletion of module {$module} cancelled.");
+
             return static::SUCCESS;
         }
 
         // Unregister the module from providers.php
-        (new ProviderManager())->remove($module);
+        (new ProviderManager)->remove($module);
 
         // Attempt to delete the module directory
         try {
             File::deleteDirectory($path);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $this->error("Failed to delete module folder: {$e->getMessage()}");
+
             return static::FAILURE;
         }
 
         $this->info("Module {$module} was successfully deleted and is no longer registered.");
+
         return static::SUCCESS;
     }
 }

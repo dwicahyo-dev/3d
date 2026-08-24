@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Modules\Shared\Domain\Entities;
 
 abstract class BaseEntity
@@ -9,7 +11,7 @@ abstract class BaseEntity
      *
      * @return array The entity as an associative array.
      */
-    public function toArray(): array
+    final public function toArray(): array
     {
         return get_object_vars($this);
     }

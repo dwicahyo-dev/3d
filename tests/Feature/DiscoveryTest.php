@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 use Morphling\ThreeD\Support\ProviderManager;
+use Morphling\ThreeD\Tests\Support\TestCase;
 
 /**
  * Helps static analysis understand Pest's `$this` binding.
  *
- * @var \Morphling\ThreeD\Tests\Support\TestCase $this
+ * @var TestCase $this
  */
- 
 beforeEach(function () {
     $this->cleanModules();
 });
@@ -23,9 +25,8 @@ it('ProviderManager can sync and register newly created module providers', funct
     $providersPath = $this->app->basePath('bootstrap/providers.php');
     $this->app['files']->put($providersPath, "<?php\n\nreturn [\n    //\n];\n");
 
-    (new ProviderManager())->sync();
+    (new ProviderManager)->sync();
 
     $content = $this->app['files']->get($providersPath);
     expect($content)->toContain("Modules\\{$module}\\Infrastructure\\Providers\\{$module}ServiceProvider::class");
 });
-

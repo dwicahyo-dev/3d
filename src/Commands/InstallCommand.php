@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
@@ -42,28 +44,24 @@ class InstallCommand extends Command
 
     /**
      * Publish the package configuration file.
-     *
-     * @return void
      */
     protected function publishConfig(): void
     {
         $this->info('Publishing configuration...');
         $this->call('vendor:publish', [
             '--provider' => 'Morphling\ThreeD\ThreeDServiceProvider',
-            '--tag'      => '3d-config',
+            '--tag' => '3d-config',
         ]);
     }
 
     /**
      * Create the base modules directory if it does not exist.
-     *
-     * @return void
      */
     protected function createModulesDirectory(): void
     {
         $modulesBasePath = config('3d.base_path', base_path('modules'));
 
-        if (!File::isDirectory($modulesBasePath)) {
+        if (! File::isDirectory($modulesBasePath)) {
             File::makeDirectory($modulesBasePath, 0755, true);
             $this->line("Created directory: {$modulesBasePath}");
         }
@@ -71,19 +69,18 @@ class InstallCommand extends Command
 
     /**
      * Initialize the Shared module and populate with base templates.
-     *
-     * @return void
      */
     protected function initializeSharedModule(): void
     {
         $modulesBasePath = config('3d.base_path', base_path('modules'));
-        $sharedModulePath = $modulesBasePath . DIRECTORY_SEPARATOR . 'Shared';
+        $sharedModulePath = $modulesBasePath.DIRECTORY_SEPARATOR.'Shared';
 
         if (File::isDirectory($sharedModulePath)) {
-            if (!$this->confirm('Shared module already exists. Do you want to skip initializing it?', true)) {
+            if (! $this->confirm('Shared module already exists. Do you want to skip initializing it?', true)) {
                 $this->copySharedTemplates($sharedModulePath);
                 $this->info('Shared module templates refreshed.');
             }
+
             return;
         }
 
@@ -96,12 +93,11 @@ class InstallCommand extends Command
      * Copy the shared templates from the package to the user project.
      *
      * @param  string  $targetPath  The destination path for shared templates.
-     * @return void
      */
     protected function copySharedTemplates(string $targetPath): void
     {
         // Path sekarang mengarah ke root_package/stubs/Shared
-        $sourcePath = __DIR__ . '/../../stubs/Shared';
+        $sourcePath = __DIR__.'/../../stubs/Shared';
 
         if (File::isDirectory($sourcePath)) {
             File::copyDirectory($sourcePath, $targetPath);
@@ -112,21 +108,20 @@ class InstallCommand extends Command
 
     /**
      * Ensure composer.json has the PSR-4 autoload for Modules\, and run dump-autoload.
-     *
-     * @return void
      */
     protected function updateComposerAutoload(): void
     {
         $composerPath = base_path('composer.json');
 
-        if (!File::exists($composerPath)) {
+        if (! File::exists($composerPath)) {
             $this->warn("composer.json not found at {$composerPath}");
+
             return;
         }
 
         $composer = json_decode(File::get($composerPath), true);
 
-        if (!isset($composer['autoload']['psr-4']['Modules\\'])) {
+        if (! isset($composer['autoload']['psr-4']['Modules\\'])) {
             $composer['autoload']['psr-4']['Modules\\'] = 'modules/';
 
             File::put($composerPath, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));

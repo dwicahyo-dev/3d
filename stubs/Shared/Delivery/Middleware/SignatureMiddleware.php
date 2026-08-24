@@ -1,9 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Modules\Shared\Delivery\Middleware;
 
 use Closure;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Modules\Shared\Infrastructure\Helpers\ApiResponse;
 
 class SignatureMiddleware
@@ -11,9 +15,9 @@ class SignatureMiddleware
     /**
      * Handle security verification (Signature/Token) before passing the request to the Controller.
      *
-     * @param  \Illuminate\Http\Request  $request  The incoming HTTP request instance.
-     * @param  \Closure  $next  The next middleware callback.
-     * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\Response
+     * @param  Request  $request  The incoming HTTP request instance.
+     * @param  Closure  $next  The next middleware callback.
+     * @return JsonResponse|Response
      */
     public function handle(Request $request, Closure $next)
     {

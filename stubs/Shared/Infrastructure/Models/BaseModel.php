@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Modules\Shared\Infrastructure\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 abstract class BaseModel extends Model
 {
@@ -21,10 +24,10 @@ abstract class BaseModel extends Model
     /**
      * Prepare a date for array / JSON serialization in a consistent ISO 8601 format.
      *
-     * @param  \DateTimeInterface  $date  The date instance to format.
-     * @return string  The serialized date string in 'Y-m-d H:i:s' format.
+     * @param  DateTimeInterface  $date  The date instance to format.
+     * @return string The serialized date string in 'Y-m-d H:i:s' format.
      */
-    protected function serializeDate(\DateTimeInterface $date): string
+    protected function serializeDate(DateTimeInterface $date): string
     {
         return $date->format('Y-m-d H:i:s');
     }
