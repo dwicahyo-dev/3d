@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
@@ -24,7 +26,7 @@ class ModuleDiscover extends Command
     /**
      * Handle the execution of module discovery and registration.
      *
-     * @return int  Returns 0 when the command completes successfully.
+     * @return int Returns 0 when the command completes successfully.
      */
     public function handle(): int
     {
@@ -32,7 +34,7 @@ class ModuleDiscover extends Command
         $this->info('Scanning modules...');
 
         // Discover and synchronize module service providers
-        $providerManager = new ProviderManager();
+        $providerManager = new ProviderManager;
         $providerManager->sync();
 
         // Inform user that synchronization is complete

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
@@ -34,18 +36,20 @@ class ModuleSeedCommand extends Command
         $class = $this->option('class') ?: "{$module}Seeder";
         $fullClass = "Modules\\{$module}\\Infrastructure\\Database\\Seeders\\{$class}";
 
-        if (!class_exists($fullClass)) {
+        if (! class_exists($fullClass)) {
             $this->error("Seeder class not found: {$fullClass}");
+
             return 1;
         }
 
         $this->info("Seeding for module: {$module}...");
 
         $this->call('db:seed', [
-            '--class' => $fullClass
+            '--class' => $fullClass,
         ]);
 
         $this->info("Seeding completed for module: {$module}.");
+
         return 0;
     }
 }

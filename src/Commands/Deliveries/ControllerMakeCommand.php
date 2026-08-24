@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Deliveries;
 
-use Morphling\ThreeD\Commands\BaseGeneratorCommand;
 use Illuminate\Support\Str;
+use Morphling\ThreeD\Commands\BaseGeneratorCommand;
 
 class ControllerMakeCommand extends BaseGeneratorCommand
 {
@@ -80,14 +82,14 @@ class ControllerMakeCommand extends BaseGeneratorCommand
         $moduleStudly = Str::studly($moduleArg);
 
         $placeholders = [
-            '{{ version }}'    => $version,
-            '{{version}}'      => $version,
-            '{{ resource }}'   => $resourceCamel,
-            '{{resource}}'     => $resourceCamel,
-            '{{ Resource }}'   => $resourceStudly,
-            '{{Resource}}'     => $resourceStudly,
-            '{{ module }}'     => $moduleTitle,
-            '{{module}}'       => $moduleTitle,
+            '{{ version }}' => $version,
+            '{{version}}' => $version,
+            '{{ resource }}' => $resourceCamel,
+            '{{resource}}' => $resourceCamel,
+            '{{ Resource }}' => $resourceStudly,
+            '{{Resource}}' => $resourceStudly,
+            '{{ module }}' => $moduleTitle,
+            '{{module}}' => $moduleTitle,
             '{{ baseModule }}' => $moduleStudly,
         ];
 

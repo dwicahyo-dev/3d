@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
+use Morphling\ThreeD\Tests\Support\TestCase;
+
 /**
  * Helps static analysis understand Pest's `$this` binding.
  *
- * @var \Morphling\ThreeD\Tests\Support\TestCase $this
+ * @var TestCase $this
  */
- 
 beforeEach(function () {
     $this->cleanModules();
 });
@@ -41,4 +44,3 @@ it('3d:new scaffolds all 4 layers and generates expected view content', function
     $content = file_get_contents($viewPath);
     expect($content)->toContain('cursor://file/');
 });
-

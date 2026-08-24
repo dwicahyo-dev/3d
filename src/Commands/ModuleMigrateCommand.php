@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class ModuleMigrateCommand extends Command
 {
@@ -28,7 +30,7 @@ class ModuleMigrateCommand extends Command
      * Runs migrations for a specific module or all modules as specified.
      * Optionally supports rollback, fresh migrations, and seeding.
      *
-     * @return int  Exit status
+     * @return int Exit status
      */
     public function handle(): int
     {
@@ -59,17 +61,17 @@ class ModuleMigrateCommand extends Command
     /**
      * Run migration command for a given module.
      *
-     * @param  string  $name      Module name (studly case)
+     * @param  string  $name  Module name (studly case)
      * @param  string  $basePath  Base path containing all modules
-     * @return void
      */
     protected function migrateModule(string $name, string $basePath): void
     {
         $migrationPath = "modules/{$name}/Infrastructure/Database/Migrations";
         $fullPath = base_path($migrationPath);
 
-        if (!File::exists($fullPath)) {
+        if (! File::exists($fullPath)) {
             $this->warn("No migrations found for module: {$name}");
+
             return;
         }
 

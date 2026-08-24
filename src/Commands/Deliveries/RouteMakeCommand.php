@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Deliveries;
 
-use Morphling\ThreeD\Commands\BaseGeneratorCommand;
 use Illuminate\Support\Str;
+use Morphling\ThreeD\Commands\BaseGeneratorCommand;
 
 class RouteMakeCommand extends BaseGeneratorCommand
 {
@@ -33,7 +35,7 @@ class RouteMakeCommand extends BaseGeneratorCommand
      * Get the destination path for the generated route file, with versioning.
      *
      * @param  string  $name  The route file type (e.g., 'api' or 'web')
-     * @return string  The fully qualified path to the route file
+     * @return string The fully qualified path to the route file
      */
     protected function getPath($name): string
     {
@@ -46,14 +48,14 @@ class RouteMakeCommand extends BaseGeneratorCommand
         // Insert versioning into the subpath, e.g.: UI/Routes/v1
         $subPathWithVer = "{$subPath}/{$version}";
 
-        return config('3d.base_path', base_path('modules')) . "/{$module}/{$subPathWithVer}/{$fileName}.php";
+        return config('3d.base_path', base_path('modules'))."/{$module}/{$subPathWithVer}/{$fileName}.php";
     }
 
     /**
      * Get the stub file path for the route being generated.
      * Determines stub file (api or web) depending on 'name' argument and includes version for advanced stub selection.
      *
-     * @return string  The path to the stub file
+     * @return string The path to the stub file
      */
     protected function getStub(): string
     {
@@ -65,12 +67,13 @@ class RouteMakeCommand extends BaseGeneratorCommand
 
         if (file_exists($customVersionedPath)) {
             return $customVersionedPath;
-        } elseif (file_exists($customPath)) {
+        }
+        if (file_exists($customPath)) {
             return $customPath;
         }
 
-        $defaultVersioned = __DIR__ . "/../../../stubs/route-{$type}-{$version}.stub";
-        $default = __DIR__ . "/../../../stubs/route-{$type}.stub";
+        $defaultVersioned = __DIR__."/../../../stubs/route-{$type}-{$version}.stub";
+        $default = __DIR__."/../../../stubs/route-{$type}.stub";
 
         return file_exists($defaultVersioned) ? $defaultVersioned : $default;
     }
@@ -79,7 +82,7 @@ class RouteMakeCommand extends BaseGeneratorCommand
      * Build the processed route file content with replacements for version and module details.
      *
      * @param  string  $name  The route file name
-     * @return string  The processed route file content
+     * @return string The processed route file content
      */
     protected function buildClass($name): string
     {
@@ -92,16 +95,16 @@ class RouteMakeCommand extends BaseGeneratorCommand
 
         // Prepare controller class and namespace for replacement
         $controllerClass = "{$details['name']}Controller";
-        $controllerNamespace = $details['root_namespace'] . '\\Delivery\\Controllers\\Api\\' . Str::studly($version);
+        $controllerNamespace = $details['root_namespace'].'\\Delivery\\Controllers\\Api\\'.Str::studly($version);
 
         // Prepare replacements array for stub variables
         $replacements = [
-            '{{ controllerNamespace }}'    => $controllerNamespace,
-            '{{ controllerClass }}'        => $controllerClass,
-            '{{ version }}'                => str($version)->title(),
-            '{{ module_snake }}'           => $details['name_snake'],
-            '{{ module_snake_plural }}'    => $details['name_snake_plural'],
-            '{{ module }}'                 => $details['name'],
+            '{{ controllerNamespace }}' => $controllerNamespace,
+            '{{ controllerClass }}' => $controllerClass,
+            '{{ version }}' => str($version)->title(),
+            '{{ module_snake }}' => $details['name_snake'],
+            '{{ module_snake_plural }}' => $details['name_snake_plural'],
+            '{{ module }}' => $details['name'],
         ];
 
         // Perform replacement and return the processed stub content

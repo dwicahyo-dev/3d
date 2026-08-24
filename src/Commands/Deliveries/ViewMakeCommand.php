@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Deliveries;
 
+use Illuminate\Support\Str;
 use Morphling\ThreeD\Commands\BaseGeneratorCommand;
 
 class ViewMakeCommand extends BaseGeneratorCommand
@@ -34,7 +37,7 @@ class ViewMakeCommand extends BaseGeneratorCommand
      * transforming the given class-like namespace into a filesystem path.
      *
      * @param  string  $name  The fully qualified class-like name.
-     * @return string  The resolved Blade view file path.
+     * @return string The resolved Blade view file path.
      */
     protected function getPath($name): string
     {
@@ -45,11 +48,11 @@ class ViewMakeCommand extends BaseGeneratorCommand
         $relativePath = str_replace(
             '\\',
             '/',
-            \Illuminate\Support\Str::replaceFirst($baseNamespace . '\\', '', $name)
+            Str::replaceFirst($baseNamespace.'\\', '', $name)
         );
 
         // Always use .blade.php as extension
-        return $basePath . '/' . $relativePath . '.blade.php';
+        return $basePath.'/'.$relativePath.'.blade.php';
     }
 
     /**
@@ -59,7 +62,7 @@ class ViewMakeCommand extends BaseGeneratorCommand
      * This prevents enforcing PHP class structures (namespace, class keywords).
      *
      * @param  string  $name  The provided name argument.
-     * @return string  The final stub content.
+     * @return string The final stub content.
      */
     protected function buildClass($name): string
     {
@@ -74,16 +77,16 @@ class ViewMakeCommand extends BaseGeneratorCommand
      * Fills out all custom stub placeholders such as module name, module kebab, and view name.
      *
      * @param  string  $stub  The Blade stub content.
-     * @return string  The stub with placeholders replaced.
+     * @return string The stub with placeholders replaced.
      */
     protected function replacePlaceholders(string $stub): string
     {
         $moduleDetails = $this->getModuleInfo($this->argument('module'));
 
         $replacements = [
-            '{{ module }}'       => $moduleDetails['name'],
+            '{{ module }}' => $moduleDetails['name'],
             '{{ module_kebab }}' => $moduleDetails['name_kebab'],
-            '{{ view_name }}'    => $this->argument('name'),
+            '{{ view_name }}' => $this->argument('name'),
         ];
 
         return str_replace(

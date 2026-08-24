@@ -1,20 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD;
 
 use Composer\InstalledVersions;
-use Illuminate\Support\Facades\View;
-use Illuminate\Support\ServiceProvider;
+use Exception;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 use Morphling\ThreeD\Support\AutoloadManager;
 
 class ThreeDServiceProvider extends ServiceProvider
 {
     /**
      * The list of commands to be registered with Artisan.
-     *
-     * @var array
      */
     protected array $commands = [
         // Core Commands
@@ -66,15 +67,13 @@ class ThreeDServiceProvider extends ServiceProvider
     /**
      * Bootstrap any package services including config publishing, console commands,
      * autoloading, view version sharing, and module route registration.
-     *
-     * @return void
      */
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
             // Register Config Publishing
             $this->publishes([
-                __DIR__ . '/../config/3d.php' => config_path('3d.php'),
+                __DIR__.'/../config/3d.php' => config_path('3d.php'),
             ], '3d-config');
 
             // Register all commands
@@ -95,7 +94,7 @@ class ThreeDServiceProvider extends ServiceProvider
             if (class_exists(InstalledVersions::class) && InstalledVersions::isInstalled('morphling-dev/3d')) {
                 $version = InstalledVersions::getPrettyVersion('morphling-dev/3d');
             }
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $version = '1.0.0-dev';
         }
 
@@ -107,19 +106,16 @@ class ThreeDServiceProvider extends ServiceProvider
      * Register package services and merge Morphling 3D configuration.
      *
      * Ensures config('3d') is always available, even if not published.
-     *
-     * @return void
      */
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/3d.php', '3d');
+        $this->mergeConfigFrom(__DIR__.'/../config/3d.php', '3d');
     }
 
     /**
      * Register module migrations from the given path.
      *
-     * @param string $path The absolute path to the migrations directory.
-     * @return void
+     * @param  string  $path  The absolute path to the migrations directory.
      */
     public function registerModuleMigrations(string $path): void
     {
@@ -129,9 +125,8 @@ class ThreeDServiceProvider extends ServiceProvider
     /**
      * Register module views from the given path and namespace.
      *
-     * @param string $path      The absolute path to the views directory.
-     * @param string $namespace The namespace for the module views.
-     * @return void
+     * @param  string  $path  The absolute path to the views directory.
+     * @param  string  $namespace  The namespace for the module views.
      */
     public function registerModuleViews(string $path, string $namespace): void
     {
@@ -142,8 +137,6 @@ class ThreeDServiceProvider extends ServiceProvider
      * Discover and register API and Web routes for all installed modules.
      *
      * Automatically loads routes from each module's Delivery/Routes directory if available.
-     *
-     * @return void
      */
     protected function registerModuleRoutes(): void
     {
@@ -151,16 +144,16 @@ class ThreeDServiceProvider extends ServiceProvider
         $basePath = base_path('Modules');
 
         // If the modules directory does not exist, abort route registration
-        if (!File::exists($basePath)) {
+        if (! File::exists($basePath)) {
             return;
         }
 
         // Iterate through each module directory in the Modules folder
         foreach (File::directories($basePath) as $modulePath) {
-            $routesPath = $modulePath . DIRECTORY_SEPARATOR . 'Delivery' . DIRECTORY_SEPARATOR . 'Routes';
+            $routesPath = $modulePath.DIRECTORY_SEPARATOR.'Delivery'.DIRECTORY_SEPARATOR.'Routes';
 
             // Skip if the module does not contain a Routes directory
-            if (!File::exists($routesPath)) {
+            if (! File::exists($routesPath)) {
                 continue;
             }
 

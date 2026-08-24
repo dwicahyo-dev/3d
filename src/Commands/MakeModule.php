@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
@@ -32,7 +34,7 @@ class MakeModule extends Command
         $moduleName = Str::studly($this->argument('name'));
         $this->info("Creating Module: {$moduleName}...");
 
-        (new ProviderManager())->add($moduleName);
+        (new ProviderManager)->add($moduleName);
 
         $this->generateDefaultFiles($moduleName);
 
@@ -40,10 +42,32 @@ class MakeModule extends Command
     }
 
     /**
+     * Retrieve module info such as path, namespace, and studly name.
+     *
+     * @param  string  $module  The module name
+     * @return array The module information
+     */
+    public function getModuleInfo(string $module): array
+    {
+        $module = Str::studly($module);
+        $basePath = rtrim(config('3d.base_path', base_path('modules')), '/');
+        $baseNamespace = trim(config('3d.base_namespace', 'Modules'), '\\');
+
+        return [
+            'name' => $module,
+            'name_snake' => Str::snake($module),
+            'name_snake_plural' => Str::plural(Str::snake($module)),
+            'name_kebab' => Str::kebab($module),
+            'base_namespace' => $baseNamespace,
+            'root_namespace' => "{$baseNamespace}\\{$module}",
+            'base_path' => "{$basePath}/{$module}",
+        ];
+    }
+
+    /**
      * Generates the default boilerplate files for the given module.
      *
      * @param  string  $module  The module name
-     * @return void
      */
     protected function generateDefaultFiles(string $module): void
     {
@@ -52,24 +76,24 @@ class MakeModule extends Command
 
         // Delivery Layer: Controller and Route
         $this->call('3d:make-controller', [
-            'name'   => "Api/{$version}/{$moduleName}Controller",
+            'name' => "Api/{$version}/{$moduleName}Controller",
             'module' => $module,
-            '--ver'  => $version,
+            '--ver' => $version,
         ]);
         $this->call('3d:make-controller', [
-            'name'   => "Web/{$moduleName}Controller",
+            'name' => "Web/{$moduleName}Controller",
             'module' => $module,
         ]);
 
         $this->call('3d:make-route', [
-            'name'   => 'api',
+            'name' => 'api',
             'module' => $module,
-            '--ver'  => $version
+            '--ver' => $version,
         ]);
 
         $this->call('3d:make-route', [
-            'name'   => 'web',
-            'module' => $module
+            'name' => 'web',
+            'module' => $module,
         ]);
         $this->call('3d:make-view', ['name' => 'index', 'module' => $module]);
         $this->call('3d:make-service', ['name' => "{$module}DomainService", 'module' => $module]);
@@ -90,7 +114,7 @@ class MakeModule extends Command
         $this->call('3d:make-mapper', ['name' => "{$module}Mapper", 'module' => $module]);
         $this->call('3d:make-observer', ['name' => "{$module}Observer", 'module' => $module]);
         $this->call('3d:make-provider', ['module' => $module]);
-        $this->call('3d:make-migration', ['name' => "create_" . Str::snake(Str::plural($module)) . "_table", 'module' => $module]);
+        $this->call('3d:make-migration', ['name' => 'create_'.Str::snake(Str::plural($module)).'_table', 'module' => $module]);
         $this->call('3d:make-event', ['name' => "{$module}Created", 'module' => $module]);
         $this->call('3d:make-job', ['name' => "Process{$module}Job", 'module' => $module]);
         $this->call('3d:make-external', ['name' => "{$module}ApiService", 'module' => $module]);
@@ -98,28 +122,5 @@ class MakeModule extends Command
         $this->call('3d:make-seeder', ['name' => "{$module}Seeder", 'module' => $module]);
 
         $this->info("All layers for module {$module} have been generated.");
-    }
-
-    /**
-     * Retrieve module info such as path, namespace, and studly name.
-     *
-     * @param  string  $module  The module name
-     * @return array   The module information
-     */
-    public function getModuleInfo(string $module): array
-    {
-        $module = Str::studly($module);
-        $basePath = rtrim(config('3d.base_path', base_path('modules')), '/');
-        $baseNamespace = trim(config('3d.base_namespace', 'Modules'), '\\');
-
-        return [
-            'name'                => $module,
-            'name_snake'          => Str::snake($module),
-            'name_snake_plural'   => Str::plural(Str::snake($module)),
-            'name_kebab'          => Str::kebab($module),
-            'base_namespace'      => $baseNamespace,
-            'root_namespace'      => "{$baseNamespace}\\{$module}",
-            'base_path'           => "{$basePath}/{$module}",
-        ];
     }
 }

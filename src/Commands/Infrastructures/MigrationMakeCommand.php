@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands\Infrastructures;
 
 use Illuminate\Support\Str;
@@ -32,15 +34,15 @@ class MigrationMakeCommand extends BaseGeneratorCommand
      * Get the destination class path.
      *
      * @param  string  $name
-     * @return string
      */
     protected function getPath($name): string
     {
         $details = $this->getModuleInfo($this->argument('module'));
-        $subPath = config("3d.namespaces.migration", "Infrastructure/Database/Migrations");
+        $subPath = config('3d.namespaces.migration', 'Infrastructure/Database/Migrations');
         $name = Str::snake($this->argument('name'));
         $timestamp = now()->format('Y_m_d_His');
-        return $details['base_path'] . '/' . str_replace('\\', '/', $subPath) . '/' . $timestamp . '_' . $name . '.php';
+
+        return $details['base_path'].'/'.str_replace('\\', '/', $subPath).'/'.$timestamp.'_'.$name.'.php';
     }
 
     /**
@@ -57,10 +59,10 @@ class MigrationMakeCommand extends BaseGeneratorCommand
     /**
      * Get the stub file path for the migration.
      *
-     * @return string  The path to the migration stub file.
+     * @return string The path to the migration stub file.
      */
     protected function getStub(): string
     {
-        return __DIR__ . '/../../../stubs/migration.stub';
+        return __DIR__.'/../../../stubs/migration.stub';
     }
 }

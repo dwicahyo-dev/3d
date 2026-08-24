@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
@@ -25,7 +27,7 @@ class ModuleTestCommand extends Command
     /**
      * Execute the console command.
      *
-     * @return int  Command exit code.
+     * @return int Command exit code.
      */
     public function handle(): int
     {
@@ -57,7 +59,6 @@ class ModuleTestCommand extends Command
      *
      * @param  string  $path  The path to the tests directory or file.
      * @param  string  $name  The name of the module being tested.
-     * @return void
      */
     protected function runModuleTest(string $path, string $name = 'All'): void
     {

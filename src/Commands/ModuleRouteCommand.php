@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Morphling\ThreeD\Commands;
 
 use Illuminate\Console\Command;
@@ -45,15 +47,16 @@ class ModuleRouteCommand extends Command
 
         if ($routes->isEmpty()) {
             $this->warn("No routes found for module: {$module}");
+
             return 0;
         }
 
         // Mimic new Laravel route:list formatting for route output
-        $maxMethod = $routes->max(fn($route) => strlen(implode('|', $route->methods())));
-        $maxUri = $routes->max(fn($route) => strlen($route->uri()));
-        $maxName = $routes->max(fn($route) => strlen($route->getName() ?? ''));
-        $maxAction = $routes->max(fn($route) => strlen($route->getActionName()));
-        $maxMiddleware = $routes->max(fn($route) => strlen(implode(', ', $route->gatherMiddleware())));
+        $maxMethod = $routes->max(fn ($route) => strlen(implode('|', $route->methods())));
+        $maxUri = $routes->max(fn ($route) => strlen($route->uri()));
+        $maxName = $routes->max(fn ($route) => strlen($route->getName() ?? ''));
+        $maxAction = $routes->max(fn ($route) => strlen($route->getActionName()));
+        $maxMiddleware = $routes->max(fn ($route) => strlen(implode(', ', $route->gatherMiddleware())));
 
         $header = sprintf(
             "%-{$maxMethod}s  %-{$maxUri}s  %-{$maxName}s  %-{$maxAction}s  %s",
