@@ -35,21 +35,21 @@ it('module component generators create valid files with correct namespaces', fun
     }
 })->with([
     'dto' => [
-        'command' => 'module:make-dto',
+        'command' => '3d:make-dto',
         'args' => ['name' => 'TransactionDto', 'module' => 'Transaction'],
         'expectedFile' => 'modules/Transaction/Application/DTOs/TransactionDto.php',
         'expectedNamespace' => 'Modules\\Transaction\\Application\\DTOs',
-        'expectedSubstrings' => ['readonly class TransactionDto', 'fromRequest'],
+        'expectedSubstrings' => ['readonly class TransactionDto', 'fromArray'],
     ],
     'entity' => [
-        'command' => 'module:make-entity',
+        'command' => '3d:make-entity',
         'args' => ['name' => 'TransactionEntity', 'module' => 'Transaction'],
         'expectedFile' => 'modules/Transaction/Domain/Entities/TransactionEntity.php',
         'expectedNamespace' => 'Modules\\Transaction\\Domain\\Entities',
         'expectedSubstrings' => ['class TransactionEntity', 'function getId'],
     ],
     'repo' => [
-        'command' => 'module:make-repo',
+        'command' => '3d:make-repo',
         'args' => ['name' => 'EloquentTransactionRepository', 'module' => 'Transaction'],
         'expectedFile' => 'modules/Transaction/Infrastructure/Repositories/EloquentTransactionRepository.php',
         'expectedNamespace' => 'Modules\\Transaction\\Infrastructure\\Repositories',
@@ -60,7 +60,7 @@ it('module component generators create valid files with correct namespaces', fun
         ],
     ],
     'controller' => [
-        'command' => 'module:make-controller',
+        'command' => '3d:make-controller',
         'args' => ['name' => 'TransactionController', 'module' => 'Transaction'],
         'expectedFile' => 'modules/Transaction/Delivery/Controllers/TransactionController.php',
         'expectedNamespace' => 'Modules\\Transaction\\Delivery\\Controllers',

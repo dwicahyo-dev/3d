@@ -10,10 +10,10 @@ beforeEach(function () {
     $this->cleanModules();
 });
 
-it('module:new scaffolds all 4 layers and generates expected view content', function () {
+it('3d:new scaffolds all 4 layers and generates expected view content', function () {
     $module = 'Transaction';
 
-    $this->artisan('module:new', [
+    $this->artisan('3d:new', [
         'name' => $module,
     ])->assertExitCode(0);
 
@@ -32,7 +32,8 @@ it('module:new scaffolds all 4 layers and generates expected view content', func
     expect("{$base}/Infrastructure/Repositories/Eloquent{$module}Repository.php")->toBeFile();
 
     // Delivery layer
-    expect("{$base}/Delivery/Controllers/{$module}Controller.php")->toBeFile();
+    expect("{$base}/Delivery/Controllers/Web/{$module}Controller.php")->toBeFile();
+    expect("{$base}/Delivery/Controllers/Api/v1/{$module}Controller.php")->toBeFile();
 
     $viewPath = "{$base}/Delivery/Views/index.blade.php";
     expect($viewPath)->toBeFile();
